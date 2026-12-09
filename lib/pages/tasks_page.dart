@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/task.dart';
 import '../widgets/task_tile.dart';
 
-// TAB 1: TASKS (already working)
+// TAB 1: TASKS
 //
 // This page shows the task list and the form for adding a task.
 // The tasks themselves are stored in HomePage, which passes them in
@@ -12,14 +12,14 @@ class TasksPage extends StatefulWidget {
   final List<Task> tasks;
   final void Function(String title) onAddTask;
   final void Function(int index) onToggleTask;
-
-  // TODO (Feature 1): Add an onDeleteTask function here, like onToggleTask.
+  final void Function(int index) onDeleteTask;
 
   const TasksPage({
     super.key,
     required this.tasks,
     required this.onAddTask,
     required this.onToggleTask,
+    required this.onDeleteTask,
   });
 
   @override
@@ -29,6 +29,13 @@ class TasksPage extends StatefulWidget {
 class _TasksPageState extends State<TasksPage> {
   // Reads the text typed into the TextField
   final TextEditingController taskController = TextEditingController();
+
+  // Total number of tasks
+  int get totalTasks => widget.tasks.length;
+
+  // Number of tasks that are completed
+  int get completedTasks =>
+      widget.tasks.where((task) => task.isCompleted).length;
 
   void submitTask() {
     widget.onAddTask(taskController.text);
@@ -68,24 +75,41 @@ class _TasksPageState extends State<TasksPage> {
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
-          // TODO (Feature 2 & 3): Display the total number of tasks and
-          // the number of completed tasks here.
           const SizedBox(height: 10),
 
-          // TODO (Feature 4): When the tasks list is empty, show a message
-          // such as "No tasks available. Add a new task!" instead of the list.
+          // Total and completed counters
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Text(
+                'Total: $totalTasks',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              Text(
+                'Completed: $completedTasks',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
 
-          // Display tasks
+          const SizedBox(height: 10),
+
+          // Show a message when there are no tasks, otherwise the list
           Expanded(
-            child: ListView.builder(
-              itemCount: widget.tasks.length,
-              itemBuilder: (context, index) {
-                return TaskTile(
-                  task: widget.tasks[index],
-                  onToggle: () => widget.onToggleTask(index),
-                );
-              },
-            ),
+            child: widget.tasks.isEmpty
+                ? const Center(
+                    child: Text('No tasks available. Add a new task!'),
+                  )
+                : ListView.builder(
+                    itemCount: widget.tasks.length,
+                    itemBuilder: (context, index) {
+                      return TaskTile(
+                        task: widget.tasks[index],
+                        onToggle: () => widget.onToggleTask(index),
+                        onDelete: () => widget.onDeleteTask(index),
+                      );
+                    },
+                  ),
           ),
         ],
       ),

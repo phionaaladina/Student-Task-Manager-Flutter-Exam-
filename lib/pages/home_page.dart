@@ -44,15 +44,23 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-  // TODO (Feature 1): Write a deleteTask(int index) function that removes
-  // the task from the list inside setState(). Then pass it to TasksPage
-  // (see the TODO in tasks_page.dart).
+   // Delete a task from the list
+  void deleteTask(int index) {
+    setState(() {
+      tasks.removeAt(index);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     // A List of the pages, one for each tab
     final List<Widget> pages = [
-      TasksPage(tasks: tasks, onAddTask: addTask, onToggleTask: toggleTask),
+            TasksPage(
+        tasks: tasks,
+        onAddTask: addTask,
+        onToggleTask: toggleTask,
+        onDeleteTask: deleteTask,
+      ),
       ProgressPage(tasks: tasks),
       const ProfilePage(),
     ];

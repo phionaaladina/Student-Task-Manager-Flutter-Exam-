@@ -6,10 +6,14 @@ import '../models/task.dart';
 class TaskTile extends StatelessWidget {
   final Task task;
   final VoidCallback onToggle;
+  final VoidCallback onDelete;
 
-  // TODO (Feature 1): Add an onDelete function here, like onToggle.
-
-  const TaskTile({super.key, required this.task, required this.onToggle});
+  const TaskTile({
+    super.key,
+    required this.task,
+    required this.onToggle,
+    required this.onDelete,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +33,12 @@ class TaskTile extends StatelessWidget {
                 : TextDecoration.none,
           ),
         ),
-        // TODO (Feature 1): Add a delete IconButton here using the
-        // "trailing" property of ListTile, and call onDelete when pressed.
+        // Delete button
+        trailing: IconButton(
+          icon: const Icon(Icons.delete),
+          tooltip: 'Delete task',
+          onPressed: onDelete,
+        ),
       ),
     );
   }
