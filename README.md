@@ -127,7 +127,7 @@ flutter run
 
 Flutter will build and launch the Student Task Manager App on your selected device or emulator.
 
-## 6. Group Contribution Table
+## 6. Group Contribution
 
 The project was divided among four group members to ensure that each person contributed to a specific part of the application.
 
