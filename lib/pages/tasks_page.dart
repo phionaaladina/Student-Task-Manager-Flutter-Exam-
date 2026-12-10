@@ -27,6 +27,10 @@ class TasksPage extends StatefulWidget {
 }
 
 class _TasksPageState extends State<TasksPage> {
+  static const Color _indigo = Color(0xFF3F3D9E);
+  static const Color _violet = Color(0xFF6C63FF);
+  static const Color _background = Color(0xFFF5F6FA);
+
   // Reads the text typed into the TextField
   final TextEditingController taskController = TextEditingController();
 
@@ -50,68 +54,105 @@ class _TasksPageState extends State<TasksPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: [
-          // Task input field
-          TextField(
-            controller: taskController,
-            decoration: const InputDecoration(
-              hintText: 'Enter a new task',
-              border: OutlineInputBorder(),
+    return Container(
+      color: _background,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+        child: Column(
+          children: [
+            TextField(
+              controller: taskController,
+              decoration: const InputDecoration(
+                hintText: 'Enter a new task',
+                prefixIcon: Icon(Icons.edit_note, color: _violet),
+                filled: true,
+                fillColor: Colors.white,
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                  borderSide: BorderSide(color: Color(0xFFD8D5F5)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                  borderSide: BorderSide(color: _indigo, width: 1.5),
+                ),
+              ),
+              onSubmitted: (_) => submitTask(),
             ),
-          ),
-
-          const SizedBox(height: 10),
-
-          // Add task button
-          ElevatedButton(onPressed: submitTask, child: const Text('Add Task')),
-
-          const SizedBox(height: 20),
-
-          const Text(
-            'My Academic Tasks',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          ),
-
-          const SizedBox(height: 10),
-
-          // Total and completed counters
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Text(
-                'Total: $totalTasks',
-                style: const TextStyle(fontWeight: FontWeight.bold),
+            const SizedBox(height: 10),
+            FilledButton.icon(
+              onPressed: submitTask,
+              icon: const Icon(Icons.add, size: 19),
+              label: const Text('Add Task'),
+              style: FilledButton.styleFrom(
+                backgroundColor: _indigo,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 22,
+                  vertical: 11,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
-              Text(
-                'Completed: $completedTasks',
-                style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 24),
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'My Academic Tasks',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: _indigo,
+                ),
               ),
-            ],
-          ),
-
-          const SizedBox(height: 10),
-
-          // Show a message when there are no tasks, otherwise the list
-          Expanded(
-            child: widget.tasks.isEmpty
-                ? const Center(
-                    child: Text('No tasks available. Add a new task!'),
-                  )
-                : ListView.builder(
-                    itemCount: widget.tasks.length,
-                    itemBuilder: (context, index) {
-                      return TaskTile(
-                        task: widget.tasks[index],
-                        onToggle: () => widget.onToggleTask(index),
-                        onDelete: () => widget.onDeleteTask(index),
-                      );
-                    },
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Total: $totalTasks',
+                  style: const TextStyle(
+                    color: _indigo,
+                    fontWeight: FontWeight.w500,
                   ),
-          ),
-        ],
+                ),
+                Text(
+                  'Completed: $completedTasks',
+                  style: const TextStyle(
+                    color: _violet,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: widget.tasks.isEmpty
+                  ? const Center(
+                      child: Text(
+                        'No tasks available. Add a new task!',
+                        style: TextStyle(color: Color(0xFF777493)),
+                      ),
+                    )
+                  : ListView.builder(
+                      itemCount: widget.tasks.length,
+                      itemBuilder: (context, index) {
+                        return TaskTile(
+                          task: widget.tasks[index],
+                          onToggle: () => widget.onToggleTask(index),
+                          onDelete: () => widget.onDeleteTask(index),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }

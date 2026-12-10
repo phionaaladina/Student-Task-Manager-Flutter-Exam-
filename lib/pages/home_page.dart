@@ -4,6 +4,7 @@ import '../models/task.dart';
 import 'profile_page.dart';
 import 'progress_page.dart';
 import 'tasks_page.dart';
+import 'timetable_page.dart';
 
 // The HomePage holds:
 //  - the list of tasks (shared by all the tabs)
@@ -44,7 +45,7 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-   // Delete a task from the list
+  // Delete a task from the list
   void deleteTask(int index) {
     setState(() {
       tasks.removeAt(index);
@@ -55,7 +56,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     // A List of the pages, one for each tab
     final List<Widget> pages = [
-            TasksPage(
+      TasksPage(
         tasks: tasks,
         onAddTask: addTask,
         onToggleTask: toggleTask,
@@ -63,6 +64,7 @@ class _HomePageState extends State<HomePage> {
       ),
       ProgressPage(tasks: tasks),
       const ProfilePage(),
+      const TimetablePage(),
     ];
 
     return Scaffold(
@@ -75,11 +77,9 @@ class _HomePageState extends State<HomePage> {
       body: pages[selectedTab],
 
       // The tab bar at the bottom of the screen.
-      // TODO (Optional): Add another tab of your own, e.g. Timetable or Notes.
-      // 1. Create a new file in lib/pages/
-      // 2. Add the page to the "pages" list above
-      // 3. Add a NavigationDestination below
+
       bottomNavigationBar: NavigationBar(
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         selectedIndex: selectedTab,
         onDestinationSelected: (int index) {
           setState(() {
@@ -90,6 +90,7 @@ class _HomePageState extends State<HomePage> {
           NavigationDestination(icon: Icon(Icons.checklist), label: 'Tasks'),
           NavigationDestination(icon: Icon(Icons.bar_chart), label: 'Progress'),
           NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+          NavigationDestination(icon: Icon(Icons.note), label: 'Timetable'),
         ],
       ),
     );
