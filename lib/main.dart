@@ -28,9 +28,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Student Task Manager',
-      // TODO (UI): Change the seedColor to give your app its own colours.
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(0, 174, 187, 205)),
         useMaterial3: true,
       ),
       home: const HomePage(),

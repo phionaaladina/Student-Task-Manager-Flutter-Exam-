@@ -35,6 +35,50 @@ void main() {
     expect(tester.widget<Checkbox>(firstCheckbox).value, isTrue);
   });
 
+  testWidgets('Deleting a task removes it and updates the total', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.byTooltip('Delete task').at(1));
+    await tester.pump();
+
+    expect(find.text('Attend programming class'), findsNothing);
+    expect(find.text('Total: 2'), findsOneWidget);
+  });
+
+  testWidgets('Task counters reflect additions and completions', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    expect(find.text('Total: 3'), findsOneWidget);
+    expect(find.text('Completed: 1'), findsOneWidget);
+
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pump();
+    expect(find.text('Completed: 2'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Prepare presentation');
+    await tester.tap(find.text('Add Task'));
+    await tester.pump();
+    expect(find.text('Total: 4'), findsOneWidget);
+  });
+
+  testWidgets('Empty task list shows the empty-state message', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byTooltip('Delete task').first);
+      await tester.pump();
+    }
+
+    expect(find.text('No tasks available. Add a new task!'), findsOneWidget);
+    expect(find.text('Total: 0'), findsOneWidget);
+  });
+
   testWidgets('Tabs switch between pages', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
@@ -44,13 +88,10 @@ void main() {
 
     await tester.tap(find.text('Profile'));
     await tester.pump();
-    expect(find.text('Your Course'), findsOneWidget);
+    expect(find.text('Student details'), findsOneWidget);
 
     await tester.tap(find.text('Tasks'));
     await tester.pump();
     expect(find.text('Complete Dart assignment'), findsOneWidget);
   });
-
-  // TODO: Add your own tests for deleting tasks, the task counters
-  // and the empty task message.
 }
